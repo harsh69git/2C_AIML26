@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Loan EMI Calculator</title>
+  <style>
+    * { box-sizing: border-box; }
+    body { font-family: system-ui, -apple-system, sans-serif; margin: 0; padding: 2rem; background: #f8fafc; color: #0f172a; }
+    .card { max-width: 640px; margin: 0 auto; background: #fff; border: 1px solid #e2e8f0; border-radius: 12px; padding: 1.5rem; box-shadow: 0 2px 8px rgba(15, 23, 42, 0.05); }
+    button { padding: 0.5rem 1rem; border: 1px solid #cbd5e1; border-radius: 8px; background: #2563eb; color: #fff; cursor: pointer; font-weight: 600; }
+    button.secondary { background: #e2e8f0; color: #0f172a; }
+    input, select, textarea { width: 100%; padding: 0.55rem 0.75rem; border: 1px solid #cbd5e1; border-radius: 8px; font-size: 1rem; }
+    .grid { display: grid; gap: 0.75rem; } .result { margin-top: 1rem; padding: 1rem; background: #eff6ff; border-radius: 8px; }
+  </style>
+</head>
+<body>
+  <div class="card">
+    <h1>Loan EMI Calculator</h1>
+    <div class="grid">
+         <label>Principal (INR) <input id="principal" type="number" value="500000" /></label>
+         <label>Annual Interest Rate (%) <input id="rate" type="number" step="0.1" value="8.5" /></label>
+         <label>Tenure (Years) <input id="years" type="number" value="5" /></label>
+         <button id="calc">Calculate EMI</button>
+       </div>
+       <div class="result" id="out"></div>
+  </div>
+  <script>
+function calculate() {
+  const P = parseFloat(document.getElementById('principal').value) || 0;
+  const r = (parseFloat(document.getElementById('rate').value) || 0) / 12 / 100;
+  const n = (parseFloat(document.getElementById('years').value) || 0) * 12;
+  if (P <= 0 || n <= 0) { document.getElementById('out').textContent = 'Enter valid positive values.'; return; }
+  const emi = r === 0 ? P / n : (P * r * (1 + r) ** n) / ((1 + r) ** n - 1);
+  const total = emi * n;
+  const interest = total - P;
+  document.getElementById('out').innerHTML = `<strong>Monthly EMI:</strong> ₹${emi.toFixed(2)}<br><strong>Total Interest:</strong> ₹${interest.toFixed(2)}<br><strong>Total Payment:</strong> ₹${total.toFixed(2)}`;
+}
+document.getElementById('calc').addEventListener('click', calculate);
+calculate();
+  </script>
+</body>
+</html>
