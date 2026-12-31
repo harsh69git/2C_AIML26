@@ -1,0 +1,21 @@
+{
+  "name": "2c-aiml26-javascript-syllabus",
+  "version": "1.0.0",
+  "description": "Web Development & JavaScript syllabus examples, DOM mini-projects, Node/Express utilities, DSA, design patterns, and unit tests.",
+  "main": "app.js",
+  "scripts": {
+    "test": "node --test \"12-tests/*.test.js\""
+  },
+  "keywords": [
+    "javascript",
+    "web-development",
+    "nodejs",
+    "dom",
+    "dsa",
+    "design-patterns"
+  ],
+  "license": "MIT",
+  "engines": {
+    "node": ">=18.0.0"
+  }
+}
