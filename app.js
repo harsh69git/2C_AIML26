@@ -14,7 +14,6 @@ app.get('/employees', (req, res) => {
     res.json(employees);
 });
 
-// POST - Add employee
 app.post('/employees', (req, res) => {
     employees.push(req.body);
     res.send("Employee added successfully");
