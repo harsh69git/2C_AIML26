@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Pagination Demo</title>
+  <style>
+    * { box-sizing: border-box; }
+    body { font-family: system-ui, -apple-system, sans-serif; margin: 0; padding: 2rem; background: #f8fafc; color: #0f172a; }
+    .card { max-width: 640px; margin: 0 auto; background: #fff; border: 1px solid #e2e8f0; border-radius: 12px; padding: 1.5rem; box-shadow: 0 2px 8px rgba(15, 23, 42, 0.05); }
+    button { padding: 0.5rem 1rem; border: 1px solid #cbd5e1; border-radius: 8px; background: #2563eb; color: #fff; cursor: pointer; font-weight: 600; }
+    button.secondary { background: #e2e8f0; color: #0f172a; }
+    input, select, textarea { width: 100%; padding: 0.55rem 0.75rem; border: 1px solid #cbd5e1; border-radius: 8px; font-size: 1rem; }
+    ul { padding-left: 1.2rem; } .pager { display: flex; gap: 0.5rem; align-items: center; margin-top: 1rem; }
+  </style>
+</head>
+<body>
+  <div class="card">
+    <h1>Pagination Demo</h1>
+    <ul id="items"></ul>
+       <div class="pager">
+         <button id="prev" class="secondary">Prev</button>
+         <span id="info"></span>
+         <button id="next">Next</button>
+       </div>
+  </div>
+  <script>
+const data = Array.from({ length: 23 }, (_, i) => `JavaScript Exercise #${i + 1}`);
+const pageSize = 5;
+let page = 1;
+const totalPages = Math.ceil(data.length / pageSize);
+function render() {
+  const start = (page - 1) * pageSize;
+  document.getElementById('items').innerHTML = data.slice(start, start + pageSize).map((item) => `<li>${item}</li>`).join('');
+  document.getElementById('info').textContent = `Page ${page} of ${totalPages}`;
+  document.getElementById('prev').disabled = page === 1;
+  document.getElementById('next').disabled = page === totalPages;
+}
+document.getElementById('prev').addEventListener('click', () => { if (page > 1) { page -= 1; render(); } });
+document.getElementById('next').addEventListener('click', () => { if (page < totalPages) { page += 1; render(); } });
+render();
+  </script>
+</body>
+</html>
