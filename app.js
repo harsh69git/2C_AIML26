@@ -9,7 +9,7 @@ let employees = [
     { id: 2, name: "Amit", salary: 30000 }
 ];
 
-// GET - Display all employees
+
 app.get('/employees', (req, res) => {
     res.json(employees);
 });
