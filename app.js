@@ -3,7 +3,7 @@ const app = express();
 
 app.use(express.json());
 
-// Employee array
+
 let employees = [
     { id: 1, name: "Rahul", salary: 25000 },
     { id: 2, name: "Amit", salary: 30000 }
