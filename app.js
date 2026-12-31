@@ -35,7 +35,7 @@ app.put('/employees/:id', (req, res) => {
     }
 });
 
-// DELETE - Delete employee
+
 app.delete('/employees/:id', (req, res) => {
     let id = parseInt(req.params.id);
 
