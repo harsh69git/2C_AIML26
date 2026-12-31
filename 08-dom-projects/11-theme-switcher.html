@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Theme Switcher</title>
+  <style>
+    * { box-sizing: border-box; }
+    body { font-family: system-ui, -apple-system, sans-serif; margin: 0; padding: 2rem; background: #f8fafc; color: #0f172a; }
+    .card { max-width: 640px; margin: 0 auto; background: #fff; border: 1px solid #e2e8f0; border-radius: 12px; padding: 1.5rem; box-shadow: 0 2px 8px rgba(15, 23, 42, 0.05); }
+    button { padding: 0.5rem 1rem; border: 1px solid #cbd5e1; border-radius: 8px; background: #2563eb; color: #fff; cursor: pointer; font-weight: 600; }
+    button.secondary { background: #e2e8f0; color: #0f172a; }
+    input, select, textarea { width: 100%; padding: 0.55rem 0.75rem; border: 1px solid #cbd5e1; border-radius: 8px; font-size: 1rem; }
+    body.dark { background: #0f172a; color: #f8fafc; } body.dark .card { background: #1e293b; border-color: #334155; color: #f8fafc; }
+  </style>
+</head>
+<body>
+  <div class="card">
+    <h1>Theme Switcher</h1>
+    <p>Current theme: <strong id="mode">light</strong></p>
+       <button id="toggle">Toggle Theme</button>
+  </div>
+  <script>
+const KEY = 'aiml26_theme';
+const modeEl = document.getElementById('mode');
+function apply(theme) {
+  document.body.classList.toggle('dark', theme === 'dark');
+  modeEl.textContent = theme;
+  localStorage.setItem(KEY, theme);
+}
+apply(localStorage.getItem(KEY) || 'light');
+document.getElementById('toggle').addEventListener('click', () => {
+  apply(document.body.classList.contains('dark') ? 'light' : 'dark');
+});
+  </script>
+</body>
+</html>
