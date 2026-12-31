@@ -19,7 +19,7 @@ app.post('/employees', (req, res) => {
     res.send("Employee added successfully");
 });
 
-// PUT - Update employee
+
 app.put('/employees/:id', (req, res) => {
     let id = parseInt(req.params.id);
 
