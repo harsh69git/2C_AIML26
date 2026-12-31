@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Drag & Drop List</title>
+  <style>
+    * { box-sizing: border-box; }
+    body { font-family: system-ui, -apple-system, sans-serif; margin: 0; padding: 2rem; background: #f8fafc; color: #0f172a; }
+    .card { max-width: 640px; margin: 0 auto; background: #fff; border: 1px solid #e2e8f0; border-radius: 12px; padding: 1.5rem; box-shadow: 0 2px 8px rgba(15, 23, 42, 0.05); }
+    button { padding: 0.5rem 1rem; border: 1px solid #cbd5e1; border-radius: 8px; background: #2563eb; color: #fff; cursor: pointer; font-weight: 600; }
+    button.secondary { background: #e2e8f0; color: #0f172a; }
+    input, select, textarea { width: 100%; padding: 0.55rem 0.75rem; border: 1px solid #cbd5e1; border-radius: 8px; font-size: 1rem; }
+    ul { list-style: none; padding: 0; } li { padding: 0.75rem; margin-bottom: 0.5rem; background: #eff6ff; border: 1px solid #bfdbfe; border-radius: 8px; cursor: grab; } li.dragging { opacity: 0.5; }
+  </style>
+</head>
+<body>
+  <div class="card">
+    <h1>Drag & Drop List</h1>
+    <p>Drag items to reorder your study plan:</p>
+       <ul id="list">
+         <li draggable="true">1. Variables & Types</li>
+         <li draggable="true">2. Functions & Closures</li>
+         <li draggable="true">3. Promises & Async/Await</li>
+         <li draggable="true">4. DOM & Events</li>
+         <li draggable="true">5. Node.js & Express</li>
+       </ul>
+  </div>
+  <script>
+const list = document.getElementById('list');
+let dragged = null;
+list.addEventListener('dragstart', (e) => { dragged = e.target; e.target.classList.add('dragging'); });
+list.addEventListener('dragend', (e) => { e.target.classList.remove('dragging'); dragged = null; });
+list.addEventListener('dragover', (e) => {
+  e.preventDefault();
+  const target = e.target.closest('li');
+  if (target && target !== dragged) {
+    const rect = target.getBoundingClientRect();
+    const after = e.clientY > rect.top + rect.height / 2;
+    list.insertBefore(dragged, after ? target.nextSibling : target);
+  }
+});
+  </script>
+</body>
+</html>
