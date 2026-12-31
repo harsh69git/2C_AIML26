@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Form Validator</title>
+  <style>
+    * { box-sizing: border-box; }
+    body { font-family: system-ui, -apple-system, sans-serif; margin: 0; padding: 2rem; background: #f8fafc; color: #0f172a; }
+    .card { max-width: 640px; margin: 0 auto; background: #fff; border: 1px solid #e2e8f0; border-radius: 12px; padding: 1.5rem; box-shadow: 0 2px 8px rgba(15, 23, 42, 0.05); }
+    button { padding: 0.5rem 1rem; border: 1px solid #cbd5e1; border-radius: 8px; background: #2563eb; color: #fff; cursor: pointer; font-weight: 600; }
+    button.secondary { background: #e2e8f0; color: #0f172a; }
+    input, select, textarea { width: 100%; padding: 0.55rem 0.75rem; border: 1px solid #cbd5e1; border-radius: 8px; font-size: 1rem; }
+    .field { margin-bottom: 0.9rem; } .err { color: #dc2626; font-size: 0.85rem; min-height: 1.1rem; } .ok { color: #16a34a; font-weight: 600; }
+  </style>
+</head>
+<body>
+  <div class="card">
+    <h1>Form Validator</h1>
+    <form id="form" novalidate>
+         <div class="field"><label>Name</label><input id="name" /><div class="err" id="nameErr"></div></div>
+         <div class="field"><label>Email</label><input id="email" type="email" /><div class="err" id="emailErr"></div></div>
+         <div class="field"><label>Password</label><input id="password" type="password" /><div class="err" id="pwErr"></div><div id="strength"></div></div>
+         <button type="submit">Register</button>
+         <p id="status" class="ok"></p>
+       </form>
+  </div>
+  <script>
+const emailRe = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
+const scorePassword = (pw) => [/.{8,}/, /[A-Z]/, /[a-z]/, /\d/, /[^a-zA-Z0-9]/].filter((r) => r.test(pw)).length;
+document.getElementById('password').addEventListener('input', (e) => {
+  const s = scorePassword(e.target.value);
+  const labels = ['Very Weak', 'Weak', 'Fair', 'Good', 'Strong', 'Very Strong'];
+  document.getElementById('strength').textContent = `Strength: ${labels[s]}`;
+});
+document.getElementById('form').addEventListener('submit', (e) => {
+  e.preventDefault();
+  const name = document.getElementById('name').value.trim();
+  const email = document.getElementById('email').value.trim();
+  const pw = document.getElementById('password').value;
+  document.getElementById('nameErr').textContent = name.length >= 2 ? '' : 'Enter at least 2 characters';
+  document.getElementById('emailErr').textContent = emailRe.test(email) ? '' : 'Enter a valid email';
+  document.getElementById('pwErr').textContent = scorePassword(pw) >= 4 ? '' : 'Use 8+ chars with upper, lower, digit, and symbol';
+  document.getElementById('status').textContent = name.length >= 2 && emailRe.test(email) && scorePassword(pw) >= 4 ? 'Registration valid!' : '';
+});
+  </script>
+</body>
+</html>
