@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Live Search Filter</title>
+  <style>
+    * { box-sizing: border-box; }
+    body { font-family: system-ui, -apple-system, sans-serif; margin: 0; padding: 2rem; background: #f8fafc; color: #0f172a; }
+    .card { max-width: 640px; margin: 0 auto; background: #fff; border: 1px solid #e2e8f0; border-radius: 12px; padding: 1.5rem; box-shadow: 0 2px 8px rgba(15, 23, 42, 0.05); }
+    button { padding: 0.5rem 1rem; border: 1px solid #cbd5e1; border-radius: 8px; background: #2563eb; color: #fff; cursor: pointer; font-weight: 600; }
+    button.secondary { background: #e2e8f0; color: #0f172a; }
+    input, select, textarea { width: 100%; padding: 0.55rem 0.75rem; border: 1px solid #cbd5e1; border-radius: 8px; font-size: 1rem; }
+    ul { list-style: none; padding: 0; margin-top: 1rem; } li { padding: 0.6rem 0.75rem; border-bottom: 1px solid #e2e8f0; } .empty { color: #64748b; }
+  </style>
+</head>
+<body>
+  <div class="card">
+    <h1>Live Search Filter</h1>
+    <input id="query" type="search" placeholder="Search JS topics..." />
+       <p id="meta" class="empty"></p>
+       <ul id="list"></ul>
+  </div>
+  <script>
+const topics = ['Variables & Scope', 'Closures', 'Promises & Async/Await', 'Event Loop', 'Array Methods', 'Object Destructuring', 'Prototypes & Classes', 'DOM Manipulation', 'Fetch API', 'LocalStorage', 'Regular Expressions', 'Modules'];
+const listEl = document.getElementById('list');
+const metaEl = document.getElementById('meta');
+function render(term = '') {
+  const q = term.trim().toLowerCase();
+  const filtered = topics.filter((t) => t.toLowerCase().includes(q));
+  metaEl.textContent = `Showing ${filtered.length} of ${topics.length} topics`;
+  listEl.innerHTML = filtered.length ? filtered.map((t) => `<li>${t}</li>`).join('') : '<li class="empty">No matches found</li>';
+}
+document.getElementById('query').addEventListener('input', (e) => render(e.target.value));
+render();
+  </script>
+</body>
+</html>
