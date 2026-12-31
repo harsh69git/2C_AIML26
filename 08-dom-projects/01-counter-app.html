@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Counter App</title>
+  <style>
+    * { box-sizing: border-box; }
+    body { font-family: system-ui, -apple-system, sans-serif; margin: 0; padding: 2rem; background: #f8fafc; color: #0f172a; }
+    .card { max-width: 640px; margin: 0 auto; background: #fff; border: 1px solid #e2e8f0; border-radius: 12px; padding: 1.5rem; box-shadow: 0 2px 8px rgba(15, 23, 42, 0.05); }
+    button { padding: 0.5rem 1rem; border: 1px solid #cbd5e1; border-radius: 8px; background: #2563eb; color: #fff; cursor: pointer; font-weight: 600; }
+    button.secondary { background: #e2e8f0; color: #0f172a; }
+    input, select, textarea { width: 100%; padding: 0.55rem 0.75rem; border: 1px solid #cbd5e1; border-radius: 8px; font-size: 1rem; }
+    .count { font-size: 3rem; font-weight: 700; margin: 1rem 0; } .row { display: flex; gap: 0.5rem; flex-wrap: wrap; align-items: center; }
+  </style>
+</head>
+<body>
+  <div class="card">
+    <h1>Counter App</h1>
+    <div class="count" id="count">0</div>
+       <div class="row">
+         <button id="dec">- Decrease</button>
+         <button id="reset" class="secondary">Reset</button>
+         <button id="inc">+ Increase</button>
+         <label>Step: <input id="step" type="number" value="1" min="1" style="width:80px" /></label>
+       </div>
+  </div>
+  <script>
+let count = 0;
+const countEl = document.getElementById('count');
+const stepEl = document.getElementById('step');
+const render = () => { countEl.textContent = count; countEl.style.color = count < 0 ? '#dc2626' : count > 0 ? '#16a34a' : '#0f172a'; };
+const getStep = () => Math.max(1, parseInt(stepEl.value, 10) || 1);
+document.getElementById('inc').addEventListener('click', () => { count += getStep(); render(); });
+document.getElementById('dec').addEventListener('click', () => { count -= getStep(); render(); });
+document.getElementById('reset').addEventListener('click', () => { count = 0; render(); });
+  </script>
+</body>
+</html>
