@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>JavaScript Quiz</title>
+  <style>
+    * { box-sizing: border-box; }
+    body { font-family: system-ui, -apple-system, sans-serif; margin: 0; padding: 2rem; background: #f8fafc; color: #0f172a; }
+    .card { max-width: 640px; margin: 0 auto; background: #fff; border: 1px solid #e2e8f0; border-radius: 12px; padding: 1.5rem; box-shadow: 0 2px 8px rgba(15, 23, 42, 0.05); }
+    button { padding: 0.5rem 1rem; border: 1px solid #cbd5e1; border-radius: 8px; background: #2563eb; color: #fff; cursor: pointer; font-weight: 600; }
+    button.secondary { background: #e2e8f0; color: #0f172a; }
+    input, select, textarea { width: 100%; padding: 0.55rem 0.75rem; border: 1px solid #cbd5e1; border-radius: 8px; font-size: 1rem; }
+    .opts { display: grid; gap: 0.5rem; margin: 1rem 0; } .opt { text-align: left; background: #f1f5f9; color: #0f172a; }
+  </style>
+</head>
+<body>
+  <div class="card">
+    <h1>JavaScript Quiz</h1>
+    <div id="quiz"></div>
+  </div>
+  <script>
+const questions = [
+  { q: 'Which keyword declares a block-scoped constant?', opts: ['var', 'const', 'function', 'static'], ans: 1 },
+  { q: 'What does typeof null return?', opts: ['null', 'undefined', 'object', 'boolean'], ans: 2 },
+  { q: 'Which method converts JSON string to object?', opts: ['JSON.parse()', 'JSON.stringify()', 'Object.keys()', 'Array.from()'], ans: 0 },
+];
+let idx = 0, score = 0;
+const quizEl = document.getElementById('quiz');
+function render() {
+  if (idx >= questions.length) {
+    quizEl.innerHTML = `<h2>Score: ${score} / ${questions.length}</h2><button id="restart">Restart</button>`;
+    document.getElementById('restart').addEventListener('click', () => { idx = 0; score = 0; render(); });
+    return;
+  }
+  const cur = questions[idx];
+  quizEl.innerHTML = `<p><strong>Q${idx + 1}.</strong> ${cur.q}</p><div class="opts"></div>`;
+  const optsEl = quizEl.querySelector('.opts');
+  cur.opts.forEach((label, i) => {
+    const b = document.createElement('button');
+    b.className = 'opt'; b.textContent = label;
+    b.addEventListener('click', () => { if (i === cur.ans) score += 1; idx += 1; render(); });
+    optsEl.appendChild(b);
+  });
+}
+render();
+  </script>
+</body>
+</html>
