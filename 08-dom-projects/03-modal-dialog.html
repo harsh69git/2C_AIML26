@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Modal Dialog</title>
+  <style>
+    * { box-sizing: border-box; }
+    body { font-family: system-ui, -apple-system, sans-serif; margin: 0; padding: 2rem; background: #f8fafc; color: #0f172a; }
+    .card { max-width: 640px; margin: 0 auto; background: #fff; border: 1px solid #e2e8f0; border-radius: 12px; padding: 1.5rem; box-shadow: 0 2px 8px rgba(15, 23, 42, 0.05); }
+    button { padding: 0.5rem 1rem; border: 1px solid #cbd5e1; border-radius: 8px; background: #2563eb; color: #fff; cursor: pointer; font-weight: 600; }
+    button.secondary { background: #e2e8f0; color: #0f172a; }
+    input, select, textarea { width: 100%; padding: 0.55rem 0.75rem; border: 1px solid #cbd5e1; border-radius: 8px; font-size: 1rem; }
+    .backdrop { position: fixed; inset: 0; background: rgba(15,23,42,0.5); display: none; place-items: center; } .backdrop.open { display: grid; } .modal { background: #fff; padding: 1.5rem; border-radius: 12px; width: min(90vw, 420px); }
+  </style>
+</head>
+<body>
+  <div class="card">
+    <h1>Modal Dialog</h1>
+    <button id="openBtn">Open Modal</button>
+       <div class="backdrop" id="backdrop" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+         <div class="modal">
+           <h2 id="modalTitle">Confirmation</h2>
+           <p>Press Escape, click outside, or click Close to dismiss this dialog.</p>
+           <button id="closeBtn">Close</button>
+         </div>
+       </div>
+  </div>
+  <script>
+const backdrop = document.getElementById('backdrop');
+const closeBtn = document.getElementById('closeBtn');
+const openBtn = document.getElementById('openBtn');
+const open = () => { backdrop.classList.add('open'); closeBtn.focus(); };
+const close = () => { backdrop.classList.remove('open'); openBtn.focus(); };
+openBtn.addEventListener('click', open);
+closeBtn.addEventListener('click', close);
+backdrop.addEventListener('click', (e) => { if (e.target === backdrop) close(); });
+document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && backdrop.classList.contains('open')) close(); });
+  </script>
+</body>
+</html>
